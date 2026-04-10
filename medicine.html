@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Information - RuralMed Connect</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="medicine-page">
+    <!-- Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Glowing Navbar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="symptom.html">Symptom Checker</a></li>
+                <li><a href="medicine.html" class="active">Medicine Info</a></li>
+                <li><a href="nearby.html">Find Nearby PHC</a></li>
+                <li><a href="emergency.html" class="nav-btn-emergency">Emergency <span class="pulse-dot"></span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Medicine Section -->
+    <section class="med-info-section">
+        <div class="container">
+            <div class="med-header">
+                <h1 class="section-title">Medicine <span>Information</span></h1>
+                <p class="section-subtitle">Search for any medicine to understand its usage, dosage, and side effects.</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="med-search" placeholder="Enter medicine name (e.g., Paracetamol)">
+                        <button id="search-btn" class="search-btn">Search</button>
+                    </div>
+                </div>
+
+                <!-- Warning Banner -->
+                <div class="warning-banner">
+                    <span class="warning-icon">⚠️</span> Always consult a qualified doctor before taking any medication.
+                </div>
+
+                <!-- Quick Buttons -->
+                <div class="quick-med-btns">
+                    <button class="med-chip">Paracetamol</button>
+                    <button class="med-chip">Azithromycin</button>
+                    <button class="med-chip">Metformin</button>
+                    <button class="med-chip">Ibuprofen</button>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div id="med-loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Retrieving information...</p>
+            </div>
+
+            <!-- Result Flip Card -->
+            <div id="med-card-container" class="med-card-container hidden">
+                <div class="med-card-inner">
+                    <!-- Front Of Card -->
+                    <div class="med-card-face med-card-front">
+                        <div class="med-card-header">
+                            <div class="med-title-group">
+                                <h2 id="display-med-name">Medicine Name</h2>
+                                <span id="display-med-cat" class="med-cat">Analgesic</span>
+                            </div>
+                            <div id="prescription-badge" class="p-badge">Prescription Not Needed</div>
+                        </div>
+
+                        <div class="med-card-body">
+                            <div class="med-info-group">
+                                <h3><span class="icon">💊</span> What it is used for</h3>
+                                <p id="display-med-usage">Used for relieving pain and reducing fever.</p>
+                            </div>
+
+                            <div class="med-info-group">
+                                <h3><span class="icon">⚖️</span> Dosage</h3>
+                                <p id="display-med-dosage">Adults: 500mg-1g every 4-6 hours. Do not exceed 4g in 24 hours.</p>
+                            </div>
+
+                            <div class="med-grid">
+                                <div class="med-col">
+                                    <h3><span class="icon">⚠️</span> Side Effects</h3>
+                                    <ul id="display-med-side">
+                                        <li>Nausea</li>
+                                        <li>Skin rash (rare)</li>
+                                    </ul>
+                                </div>
+                                <div class="med-col">
+                                    <h3><span class="icon">✅</span> Do's & Don'ts</h3>
+                                    <ul id="display-med-do">
+                                        <li>Do take after food</li>
+                                        <li>Don't consume alcohol</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RuralMed AI Chatbot -->
+    <div id="chatbot-container">
+        <!-- Chat Bubble -->
+        <div class="chatbot-bubble help-pulse" id="chatbot-toggle">
+            <div class="chatbot-icon">🤖</div>
+            <div class="chatbot-tooltip">Talk to Assistant</div>
+        </div>
+
+        <!-- Chat Popup -->
+        <div class="chat-popup hidden" id="chat-popup">
+            <div class="chat-header">
+                <div class="header-info">
+                    <span class="bot-status-dot"></span>
+                    <h3>🤖 RuralMed Assistant</h3>
+                </div>
+                <button id="close-chat" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="chat-history" id="chat-history">
+                <div class="bot-msg">
+                    Welcome to RuralMed Connect! I'm your healthcare assistant in Karnataka. How can I help you today?
+                </div>
+            </div>
+
+            <div id="chat-emergency-area" class="emergency-area hidden">
+                <a href="tel:108" class="chat-call-btn">📞 CALL 108 IMMEDIATELY</a>
+            </div>
+
+            <div class="chat-input-area">
+                <div id="typing-indicator" class="typing hidden">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your health question...">
+                    <button id="send-btn">➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <p>&copy; 2026 RuralMed Connect. Bringing healthcare to every village in Karnataka.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="symptom.html">Symptom Checker</a>
+                <a href="medicine.html">Medicine Info</a>
+                <a href="nearby.html">Nearby PHC</a>
+                <a href="emergency.html">Emergency</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

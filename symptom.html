@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - RuralMed Connect</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="checker-page">
+    <!-- Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Glowing Navbar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="symptom.html" class="active">Symptom Checker</a></li>
+                <li><a href="medicine.html">Medicine Info</a></li>
+                <li><a href="nearby.html">Find Nearby PHC</a></li>
+                <li><a href="emergency.html" class="nav-btn-emergency">Emergency <span class="pulse-dot"></span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checker Section -->
+    <section class="checker-section">
+        <div class="container">
+            <div class="checker-container">
+                <h1 class="section-title">AI Symptom <span>Checker</span></h1>
+                <p class="section-subtitle">Describe how you feel, and our AI will provide instant guidance.</p>
+                
+                <div class="checker-card">
+                    <div class="quick-tags">
+                        <span class="chip">Fever</span>
+                        <span class="chip">Headache</span>
+                        <span class="chip">Cold</span>
+                        <span class="chip">Cough</span>
+                        <span class="chip">Vomiting</span>
+                        <span class="chip">Body Pain</span>
+                    </div>
+                    
+                    <textarea id="symptom-input" placeholder="Type your symptoms here (e.g., I have a sharp headache and slight fever since morning...)"></textarea>
+                    
+                    <button id="submit-checker" class="btn btn-primary">Analyze Symptoms</button>
+                    
+                    <!-- Loading Spinner -->
+                    <div id="loader" class="loader-container hidden">
+                        <div class="spinner"></div>
+                        <p>AI is analyzing your symptoms...</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Alert -->
+                <div id="emergency-alert" class="emergency-box hidden">
+                    <div class="emergency-icon">🚨</div>
+                    <h2>Emergency Detected!</h2>
+                    <p>Your symptoms indicate a potentially serious condition. Please seek immediate medical attention.</p>
+                    <a href="tel:108" class="emergency-btn">TAP TO CALL 108</a>
+                </div>
+
+                <!-- AI Result Card -->
+                <div id="result-card" class="result-card hidden">
+                    <div class="result-header">
+                        <div class="condition-info">
+                            <h3>Possible Condition</h3>
+                            <p id="possible-condition">Common Flu</p>
+                        </div>
+                        <div id="urgency-badge" class="badge">Medium</div>
+                    </div>
+                    
+                    <div class="result-body">
+                        <h4>Home Care Tips</h4>
+                        <ul id="care-tips">
+                            <li>Drink plenty of fluids</li>
+                            <li>Take adequate rest</li>
+                            <li>Monitor temperature regularly</li>
+                        </ul>
+                        
+                        <div class="doctor-advice">
+                            <p id="doctor-advice-text">You should consult a doctor if symptoms persist for more than 48 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RuralMed AI Chatbot -->
+    <div id="chatbot-container">
+        <!-- Chat Bubble -->
+        <div class="chatbot-bubble help-pulse" id="chatbot-toggle">
+            <div class="chatbot-icon">🤖</div>
+            <div class="chatbot-tooltip">Talk to Assistant</div>
+        </div>
+
+        <!-- Chat Popup -->
+        <div class="chat-popup hidden" id="chat-popup">
+            <div class="chat-header">
+                <div class="header-info">
+                    <span class="bot-status-dot"></span>
+                    <h3>🤖 RuralMed Assistant</h3>
+                </div>
+                <button id="close-chat" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="chat-history" id="chat-history">
+                <div class="bot-msg">
+                    Welcome to RuralMed Connect! I'm your healthcare assistant in Karnataka. How can I help you today?
+                </div>
+            </div>
+
+            <div id="chat-emergency-area" class="emergency-area hidden">
+                <a href="tel:108" class="chat-call-btn">📞 CALL 108 IMMEDIATELY</a>
+            </div>
+
+            <div class="chat-input-area">
+                <div id="typing-indicator" class="typing hidden">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your health question...">
+                    <button id="send-btn">➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <p>&copy; 2026 RuralMed Connect. Bringing healthcare to every village in Karnataka.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="symptom.html">Symptom Checker</a>
+                <a href="medicine.html">Medicine Info</a>
+                <a href="nearby.html">Nearby PHC</a>
+                <a href="emergency.html">Emergency</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

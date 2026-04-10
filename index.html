@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralMed Connect - Healthcare for Every Village</title>
+    <meta name="description" content="Bringing modern healthcare to every rural village. Symptom checker, medicine info, and emergency services at your fingertips.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Glowing Navbar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="symptom.html">Symptom Checker</a></li>
+                <li><a href="medicine.html">Medicine Info</a></li>
+                <li><a href="nearby.html">Find Nearby PHC</a></li>
+                <li><a href="emergency.html" class="nav-btn-emergency">Emergency <span class="pulse-dot"></span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Healthcare for <span>Every Village</span></h1>
+            <p>Empowering rural communities with AI-driven symptom checkers, instant medicine information, and emergency connectivity.</p>
+            <div class="hero-btns">
+                <a href="#features" class="btn btn-primary">Our Features</a>
+                <a href="#" class="btn btn-secondary">Get App</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container grid-4">
+            <!-- Symptom Checker -->
+            <div class="card card-green">
+                <div class="card-icon">⚡</div>
+                <h3>Symptom Checker</h3>
+                <p>AI-powered assessment to understand your health concerns instantly.</p>
+                <div class="card-bg-glow"></div>
+            </div>
+            <!-- Medicine Info -->
+            <div class="card card-blue">
+                <div class="card-icon">💊</div>
+                <h3>Medicine Info</h3>
+                <p>Find detailed information about any medication in simple language.</p>
+                <div class="card-bg-glow"></div>
+            </div>
+            <!-- Find PHC -->
+            <div class="card card-purple">
+                <div class="card-icon">🏥</div>
+                <h3>Find PHC</h3>
+                <p>Locate the nearest Public Health Center with updated availability.</p>
+                <div class="card-bg-glow"></div>
+            </div>
+            <!-- Emergency -->
+            <div class="card card-red">
+                <div class="card-icon">🚨</div>
+                <h3>Emergency</h3>
+                <p>One-tap connection to emergency medical services in your region.</p>
+                <div class="card-bg-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <div class="stat-val">24/7</div>
+                <div class="stat-label">Availability</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">Free</div>
+                <div class="stat-label">For All</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">AI Powered</div>
+                <div class="stat-label">Smart Diagnostics</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RuralMed AI Chatbot -->
+    <div id="chatbot-container">
+        <!-- Chat Bubble -->
+        <div class="chatbot-bubble help-pulse" id="chatbot-toggle">
+            <div class="chatbot-icon">🤖</div>
+            <div class="chatbot-tooltip">Talk to Assistant</div>
+        </div>
+
+        <!-- Chat Popup -->
+        <div class="chat-popup hidden" id="chat-popup">
+            <div class="chat-header">
+                <div class="header-info">
+                    <span class="bot-status-dot"></span>
+                    <h3>🤖 RuralMed Assistant</h3>
+                </div>
+                <button id="close-chat" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="chat-history" id="chat-history">
+                <div class="bot-msg">
+                    Welcome to RuralMed Connect! I'm your healthcare assistant in Karnataka. How can I help you today?
+                </div>
+            </div>
+
+            <div id="chat-emergency-area" class="emergency-area hidden">
+                <a href="tel:108" class="chat-call-btn">📞 CALL 108 IMMEDIATELY</a>
+            </div>
+
+            <div class="chat-input-area">
+                <div id="typing-indicator" class="typing hidden">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your health question...">
+                    <button id="send-btn">➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <p>&copy; 2026 RuralMed Connect. Bringing healthcare to every village in Karnataka.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="symptom.html">Symptom Checker</a>
+                <a href="medicine.html">Medicine Info</a>
+                <a href="nearby.html">Nearby PHC</a>
+                <a href="emergency.html">Emergency</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMERGENCY - RuralMed Connect</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="emergency-page">
+    <!-- Flashing Border Overlay -->
+    <div class="emergency-border"></div>
+
+    <!-- Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Glowing Navbar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="symptom.html">Symptom Checker</a></li>
+                <li><a href="medicine.html">Medicine Info</a></li>
+                <li><a href="nearby.html">Find Nearby PHC</a></li>
+                <li><a href="emergency.html" class="nav-btn-emergency active">Emergency <span class="pulse-dot"></span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Emergency Content -->
+    <section class="emergency-hero">
+        <div class="container">
+            <div class="emergency-header">
+                <h1 class="critical-text">EMERGENCY <span>RESPONSE</span></h1>
+                <p class="warning-sub">Do not wait - Every second counts</p>
+            </div>
+
+            <!-- Giant Call Button -->
+            <div class="call-center-container">
+                <a href="tel:108" class="giant-call-btn" id="emergency-call">
+                    <div class="btn-inner">
+                        <span class="call-icon">📞</span>
+                        <span class="call-num">CALL 108</span>
+                        <span class="call-sub">Tap to speak with Ambulance</span>
+                    </div>
+                    <!-- Animated Rings -->
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                </a>
+            </div>
+
+            <!-- Emergency Contacts Grid -->
+            <div class="emergency-contacts">
+                <a href="tel:100" class="contact-card police">
+                    <span class="icon">🚔</span>
+                    <div class="contact-info">
+                        <h3>100</h3>
+                        <p>POLICE</p>
+                    </div>
+                </a>
+                <a href="tel:101" class="contact-card fire">
+                    <span class="icon">🚒</span>
+                    <div class="contact-info">
+                        <h3>101</h3>
+                        <p>FIRE</p>
+                    </div>
+                </a>
+                <a href="tel:1098" class="contact-card child">
+                    <span class="icon">👶</span>
+                    <div class="contact-info">
+                        <h3>1098</h3>
+                        <p>CHILD HELPLINE</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- AI First Aid Section -->
+            <div class="first-aid-section">
+                <div class="section-card glass">
+                    <h2><span class="icon">🩹</span> AI First Aid Guidance</h2>
+                    <p>Describe the emergency below for instant life-saving instructions.</p>
+                    
+                    <div class="first-aid-input-group">
+                        <input type="text" id="first-aid-input" placeholder="e.g., Someone is faint, Bleeding, Snake bite...">
+                        <button id="get-aid-btn" class="aid-btn">Get Advice</button>
+                    </div>
+
+                    <div id="aid-response" class="aid-response hidden">
+                        <div class="response-header">
+                            <h3>First Aid Steps</h3>
+                        </div>
+                        <div id="aid-content" class="aid-content">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="common-tips">
+                        <h3>Common Emergencies</h3>
+                        <div class="tip-chips">
+                            <button class="tip-chip">Choking</button>
+                            <button class="tip-chip">Bleeding</button>
+                            <button class="tip-chip">Fainting</button>
+                            <button class="tip-chip">Burns</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RuralMed AI Chatbot -->
+    <div id="chatbot-container">
+        <!-- Chat Bubble -->
+        <div class="chatbot-bubble help-pulse" id="chatbot-toggle">
+            <div class="chatbot-icon">🤖</div>
+            <div class="chatbot-tooltip">Talk to Assistant</div>
+        </div>
+
+        <!-- Chat Popup -->
+        <div class="chat-popup hidden" id="chat-popup">
+            <div class="chat-header">
+                <div class="header-info">
+                    <span class="bot-status-dot"></span>
+                    <h3>🤖 RuralMed Assistant</h3>
+                </div>
+                <button id="close-chat" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="chat-history" id="chat-history">
+                <div class="bot-msg">
+                    Welcome to RuralMed Connect! I'm your healthcare assistant in Karnataka. How can I help you today?
+                </div>
+            </div>
+
+            <div id="chat-emergency-area" class="emergency-area hidden">
+                <a href="tel:108" class="chat-call-btn">📞 CALL 108 IMMEDIATELY</a>
+            </div>
+
+            <div class="chat-input-area">
+                <div id="typing-indicator" class="typing hidden">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your health question...">
+                    <button id="send-btn">➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio for Alarm (simulated UI context) -->
+    <div id="alarm-signal" class="hidden"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">➕</span> RuralMed <span class="accent">Connect</span>
+            </div>
+            <p>&copy; 2026 RuralMed Connect. Bringing healthcare to every village in Karnataka.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="symptom.html">Symptom Checker</a>
+                <a href="medicine.html">Medicine Info</a>
+                <a href="nearby.html">Nearby PHC</a>
+                <a href="emergency.html">Emergency</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
